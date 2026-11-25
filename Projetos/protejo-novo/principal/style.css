@@ -36,7 +36,7 @@
 *{
     padding: 0;
     margin: 0;
-}
+} 
 
     /*--------Página Principal----------*/
 
@@ -442,3 +442,55 @@ footer.pagina-saara a:hover{
  color: #2c4870;
 }
 /*--------Página Amazônia----------*/
+/* ===== Painéis expansíveis da index ===== */
+main#pagina-principal {
+  display: flex;
+  gap: 12px;
+  height: 80vh;
+  padding: 12px;
+  justify-content: flex-start;
+}
+
+main#pagina-principal .quadrado {
+  flex: 1;                     /* os 4 dividem o espaço igual */
+  height: auto;                /* solta a altura fixa antiga */
+  margin: 0;
+  transform: none;             /* tira o zoom antigo do hover */
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  transition: flex 0.6s ease;
+}
+
+main#pagina-principal .quadrado:hover {
+  flex: 3;                     /* quem leva o mouse cresce */
+  transform: none;
+}
+
+/* degradê escuro embaixo pro texto sempre aparecer */
+main#pagina-principal .quadrado::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.75));
+}
+
+/* o link cobre o painel inteiro: clicar em qualquer ponto funciona */
+main#pagina-principal .quadrado a {
+  position: absolute;
+  inset: 0;
+  z-index: 1;                  /* fica acima do degradê */
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  color: white;
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+}
+
+@media (max-width: 700px) {
+  main#pagina-principal { flex-direction: column; }
+}
