@@ -300,13 +300,13 @@ ul.pagina-himalaia:hover li {
     transition: background-color 0.3s ease;
 }
 
-aside#curiosidades {
+aside#himalaia {
     background-color: var(--branco-neve);
     margin: 10px 0px 0px 0px;
     border-radius: 10px
 }
 
-aside#curiosidades h2 {
+aside#himalaia h2 {
     background-image: linear-gradient(to top, var(--azul-profundo), var(--azul-gelo));
     padding: 10px;
     margin: auto;
@@ -316,7 +316,7 @@ aside#curiosidades h2 {
     border-radius: 10px 10px 0px 0px;
 }
 
-#curiosidades:hover li {
+#himalaia:hover li {
     background-color: black;
     color: var(--branco-neve);
     transition: background-color 0.3s ease;
@@ -328,7 +328,7 @@ ul.pagina-himalaia:hover li {
     transition: background-color 0.3s ease;
 }
 
-aside#curiosidades ol {
+aside#himalaia ol {
     list-style-position: inside;
     color: black;
     columns: 2;
@@ -576,13 +576,13 @@ main.pagina-amazonia li:hover {
     box-shadow: 0 5px 5px var(--Verde-neon);
 }
 
-aside#curiosidades {
+aside#amazonia {
     background-color: var(--Branco-folha);
     margin: 10px 0px 0px 0px;
     border-radius: 10px
 }
 
-aside#curiosidades h2 {
+aside#amazonia h2 {
     background-image: linear-gradient(to top, var(--Verde-folha), var(--Verde-neon));
     padding: 10px;
     margin: auto;
@@ -592,13 +592,13 @@ aside#curiosidades h2 {
     border-radius: 10px 10px 0px 0px;
 }
 
-#curiosidades:hover li {
+#amazonia:hover li {
     background-color: var(--Quase-preto);
     color: var(--Verde-neon);
     transition: background-color 0.3s ease;
 }
 
-aside#curiosidades ol {
+aside#amazonia ol {
     list-style-position: inside;
     color: black;
     columns: 2;
