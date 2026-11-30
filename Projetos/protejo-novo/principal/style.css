@@ -48,15 +48,37 @@ body.pagina-principal {
             #4682b4 100%);
 }
 
+/* ===== Cabeçalho da index ===== */
 header#pagina-principal {
-    padding: 10px;
-    font-size: 1em;
-    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.411);
-    min-height: normal;
+    padding: 40px 20px 20px;
     text-align: center;
-    background-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.459), var(--azul-gelo));
-    color: black;
-    font-weight: bold;
+    background-image: none;          /* tira o degradê cinza */
+    color: var(--azul-profundo);     /* era black */
+    text-shadow: none;
+}
+
+header#pagina-principal h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+header#pagina-principal p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.1rem;
+    font-weight: 400;                /* tira o negrito */
+    font-style: italic;
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    header#pagina-principal h1 {
+        font-size: 2rem;
+    }
 }
 
 ul {
@@ -91,6 +113,81 @@ main a#pagina-principal {
     color: white;
     font-variant: small-caps;
     font-family: Arial, Helvetica, sans-serif;
+}
+main#pagina-principal {
+    display: flex;
+    gap: 12px;
+    min-height: 80vh;
+    padding: 12px;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+main#pagina-principal .quadrado {
+    flex: 1;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    transform: none;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    transition: flex 0.2s ease;
+}
+
+main#pagina-principal .quadrado:hover {
+    flex: 3;
+    transform: none;
+}
+
+main#pagina-principal .quadrado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 50%,
+        rgba(0, 0, 0, 0.75)
+    );
+    pointer-events: none;
+}
+
+/* o link cobre o painel inteiro: clicar em qualquer ponto funciona */
+main#pagina-principal .quadrado a {
+    position: absolute;
+    inset: 0;
+    width: auto;                  /* NOVA: anula o 300px do .q1 */
+    height: auto;                 /* NOVA: anula o 300px do .q1 */
+    justify-content: flex-start;  /* NOVA: anula o center do .q1 */
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    box-sizing: border-box;
+    color: white;
+    text-decoration: none;
+    font-family: "Playfair Display", serif;
+    font-size: 1.8rem;
+    /* font-variant: normal; */   /* descomenta se quiser tirar o small-caps */
+}
+main#pagina-principal .quadrado a {
+        font-size: 1.4rem;
+        padding: 16px;
+    }
+
+@media (max-width: 600px) {
+    main#pagina-principal {
+        flex-direction: column;
+        min-height: auto;
+        height: auto;
+    }
+
+    main#pagina-principal .quadrado {
+        flex: none;
+        width: 100%;
+        min-height: 220px;
+    }
 }
 
 
@@ -722,78 +819,4 @@ body.pagina-polar aside.Polar:hover li {
     background-color: var(--Azul-gelo-claro);
     color: var(--azul-profundo);
     transition: background-color 0.3s ease;
-}
-
-
-/* ===== Painéis expansíveis da index ===== */
-main#pagina-principal {
-    display: flex;
-    gap: 12px;
-    min-height: 80vh;
-    padding: 12px;
-    justify-content: flex-start;
-    box-sizing: border-box;
-}
-
-main#pagina-principal .quadrado {
-    flex: 1;
-    height: auto;
-    min-width: 0;
-    margin: 0;
-    transform: none;
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    background-size: cover;
-    background-position: center;
-    transition: flex 0.2s ease;
-}
-
-main#pagina-principal .quadrado:hover {
-    flex: 3;
-    transform: none;
-}
-
-main#pagina-principal .quadrado::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        transparent 50%,
-        rgba(0, 0, 0, 0.75)
-    );
-    pointer-events: none;
-}
-
-/* o link cobre o painel inteiro: clicar em qualquer ponto funciona */
-main#pagina-principal .quadrado a {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: flex;
-    align-items: flex-end;
-    padding: 20px;
-    box-sizing: border-box;
-    color: white;
-    text-decoration: none;
-    font-family: "Playfair Display", serif;
-    font-size: 1.8rem;
-}
-main#pagina-principal .quadrado a {
-        font-size: 1.4rem;
-        padding: 16px;
-    }
-
-@media (max-width: 600px) {
-    main#pagina-principal {
-        flex-direction: column;
-        min-height: auto;
-        height: auto;
-    }
-
-    main#pagina-principal .quadrado {
-        flex: none;
-        width: 100%;
-        min-height: 220px;
-    }
 }
